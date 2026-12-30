@@ -110,11 +110,11 @@ footer summary{cursor:pointer;font-weight:bold}
 <div class="shopText"><h1>Animal Rescue Stories10M</h1>
 <p>Printable Digital Downloads</p>
 <p class="meta">Portugal &bull; Instant download &bull; Print at home</p>
-<p class="reviewsLine">Shop reviews: No reviews yet <button type="button" id="viewAllReviews">View all</button></p></div></div>
+<!-- Reviews hidden until real reviews exist --></div></div>
 <div class="shopactions"><a class="pill" href="https://ig.me/m/animalrescuestories10m" target="_blank" rel="noopener">&#9993; Message seller</a><button class="pill ghost" id="followBtn" type="button">&#9825; Follow shop</button></div>
 <div class="responds">Seller usually responds within 24 hours</div>
 </div>
-<nav class="tabs"><button class="active" data-tab="items">Items</button><button data-tab="reviews">Reviews</button><button data-tab="about">About</button></nav>
+<nav class="tabs"><button class="active" data-tab="items">Items</button><button data-tab="about">About</button></nav>
 
 <section id="tab-items">
 <div class="searchbar"><input id="q" type="search" placeholder="Search all items" aria-label="Search all items"></div><div class="sortrow"><label>Sort<select id="sort" aria-label="Sort items">
@@ -129,7 +129,7 @@ footer summary{cursor:pointer;font-weight:bold}
 </section>
 </section>
 
-<section id="tab-reviews" class="panel hidden"><h2>Reviews</h2><p>No reviews yet. Be the first to review after your purchase — your honest review helps other families choose.</p></section>
+
 <section id="tab-about" class="panel hidden"><h2>About Animal Rescue Stories10M</h2><p>We make cute, original printable digital downloads for kids and families: coloring pages, planners, cards, wall art, party printables, worksheets, stickers, games and more.</p><p>Every item is a digital download — no physical product is shipped. After payment, your file is delivered instantly by Gumroad so you can print at home.</p><p>Follow our animal rescue stories on <a href="https://www.youtube.com/@AnimalRescueStories10M">YouTube</a> and <a href="https://www.tiktok.com/@animal.rescue.stories">TikTok</a>.</p></section>
 </div>
 <footer>
@@ -203,7 +203,7 @@ render();
 document.getElementById('q').addEventListener('input',e=>render(e.target.value));document.getElementById('filter').addEventListener('change',()=>render(document.getElementById('q').value));
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
- ['items','reviews','about'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab))});
+ ['items','about'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab))});
 let cur=0,slides=[];
 function show(i){cur=(i+slides.length)%slides.length;
  document.querySelectorAll('.slide').forEach((s,j)=>{s.classList.toggle('on',j===cur);const v=s.querySelector('video');if(v){j===cur?v.play().catch(()=>{}):v.pause()}});
@@ -289,9 +289,4 @@ function paintFollow(){const on=localStorage.getItem('followShop')==='1';
 followBtn.onclick=()=>{const on=localStorage.getItem('followShop')==='1';
  localStorage.setItem('followShop',on?'0':'1');paintFollow();toast(on?'Unfollowed shop':'Following shop ♥')};
 paintFollow();
-// Shop reviews View all -> Reviews tab
-document.getElementById('viewAllReviews').onclick=()=>{
- document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='reviews'));
- ['items','reviews','about'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!=='reviews'));
- window.scrollTo({top:0,behavior:'smooth'})};
 </script></body></html>
