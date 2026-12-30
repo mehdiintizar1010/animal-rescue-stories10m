@@ -261,10 +261,8 @@ async function share(p,ev){if(ev)ev.stopPropagation();const url='https://intizar
  else{try{await navigator.clipboard.writeText(url);alert('Link copied!')}catch(e){prompt('Copy this link:',url)}}}
 function render(q=''){q=q.toLowerCase();grid.innerHTML='';let shown=0;const f=favs();
  const fv=document.getElementById('filter')?document.getElementById('filter').value:'';
- const cats=[];PRODUCTS.forEach(p=>{if(p.category&&!cats.includes(p.category))cats.push(p.category)});
  const g=document.createElement('div');g.className='grid';grid.appendChild(g);
-  cats.forEach(cat=>{
-  const items=PRODUCTS.filter(p=>p.category===cat&&(!q||p.title.toLowerCase().includes(q))&&(!fv||p.category===fv)&&(!window.__onSale||p.sale)&&(window.__pmin==null||(parseFloat(String(p.price).replace(/[^0-9.]/g,''))||0)>=window.__pmin)&&(window.__pmax==null||(parseFloat(String(p.price).replace(/[^0-9.]/g,''))||0)<=window.__pmax));
+  const items=PRODUCTS.filter(p=>(!q||p.title.toLowerCase().includes(q))&&(!fv||p.category===fv)&&(!window.__onSale||p.sale)&&(window.__pmin==null||(parseFloat(String(p.price).replace(/[^0-9.]/g,''))||0)>=window.__pmin)&&(window.__pmax==null||(parseFloat(String(p.price).replace(/[^0-9.]/g,''))||0)<=window.__pmax));
   if(!items.length)return;
   items.forEach(p=>{shown++;
    const d=document.createElement('article');d.className='card';d.onclick=()=>openModal(p);
@@ -274,7 +272,7 @@ function render(q=''){q=q.toLowerCase();grid.innerHTML='';let shown=0;const f=fa
     <h3>${p.title}</h3><div class="price">${p.price}</div><div class="dl dlBadge"><svg class="dlIcon" aria-hidden="true"><use href="#dlCloud"></use></svg>Digital Download</div>`;
    d.querySelector('.heart').onclick=e=>toggleFav(p.code||p.n,e);
    d.querySelector('.dots').onclick=e=>share(p,e);
-   g.appendChild(d)})});
+   g.appendChild(d)});
  document.getElementById('none').classList.toggle('hidden',shown>0)}
 render();
 document.getElementById('q').addEventListener('input',e=>render(e.target.value));document.getElementById('filter').addEventListener('change',()=>render(document.getElementById('q').value));
@@ -325,12 +323,14 @@ render=function(q=''){const s=document.getElementById('sort')?document.getElemen
  _render(q);
  // add Add-to-basket buttons to cards in displayed order
  const shown=[...grid.querySelectorAll('.card')];let i=0;
- const _cats=[];PRODUCTS.forEach(p=>{if(p.category&&!_cats.includes(p.category))_cats.push(p.category)});
- _cats.forEach(cat=>PRODUCTS.filter(p=>p.category===cat).forEach(p=>{const qq=(q||'').toLowerCase();const fv=document.getElementById('filter').value;
+ PRODUCTS.forEach(p=>{const qq=(q||'').toLowerCase();const fv=document.getElementById('filter').value;
   if(qq&&!p.title.toLowerCase().includes(qq))return;if(fv&&p.category!==fv)return;
+  if(window.__onSale&&!p.sale)return;
+  if(window.__pmin!=null&&priceNum(p)<window.__pmin)return;
+  if(window.__pmax!=null&&priceNum(p)>window.__pmax)return;
   const card=shown[i++];if(!card)return;
   const b=document.createElement('button');b.className='addbasket';b.type='button';b.textContent='🧺 Add to basket';
-  b.onclick=e=>{e.stopPropagation();addToBasket(p)};card.appendChild(b)}));
+  b.onclick=e=>{e.stopPropagation();addToBasket(p)};card.appendChild(b)});
  PRODUCTS.length=0;orig.forEach(p=>PRODUCTS.push(p))};
 document.getElementById('sort').addEventListener('change',()=>render(document.getElementById('q').value));
 // Etsy-style All (n) category dropdown + sliders filter panel
