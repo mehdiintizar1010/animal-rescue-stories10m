@@ -302,9 +302,15 @@ footer summary{cursor:pointer;font-weight:bold}
 .payRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .payBadge{display:inline-flex;align-items:center;gap:6px;background:#ffffff;border:1px solid #d1d5db;
  border-radius:8px;padding:7px 11px;font-size:14px;font-weight:700;color:#111827;line-height:1;
- box-shadow:0 1px 3px rgba(0,0,0,.08)}
+ box-shadow:0 1px 3px rgba(0,0,0,.08);text-decoration:none;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;user-select:none;
+ transition:transform .08s ease,box-shadow .08s ease,filter .08s ease,background .08s ease}
+a.payBadge:hover{filter:brightness(.97);box-shadow:0 2px 6px rgba(76,29,149,.18)}
+a.payBadge:active{transform:scale(.93);filter:brightness(.92);
+ box-shadow:inset 0 2px 6px rgba(0,0,0,.22)}
+a.payBadge:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
 .payBadge.visa{color:#1a1f71;font-style:italic;font-weight:900;letter-spacing:.5px}
-.payBadge.paypal{color:#003087;font-style:italic}
+.payBadge.paypal{color:#003087;font-style:italic;background:#e8f4fd;border-color:#009cde}
 .payBadge .mc{display:inline-flex}
 .payBadge .mc b{width:15px;height:15px;border-radius:50%;display:block}
 .payBadge .mc b:first-child{background:#eb001b}
@@ -393,15 +399,15 @@ footer summary{cursor:pointer;font-weight:bold}
 <div class="payBox" id="payBox" aria-label="Accepted payment methods">
 <div class="payTitle">🔒 Secure payment — pay at Gumroad checkout</div>
 <div class="payRow">
-<span class="payBadge paypal" aria-label="PayPal"><span style="color:#009cde">Pay</span><span style="color:#003087">Pal</span></span>
-<span class="payBadge visa">VISA</span>
-<span class="payBadge"><span class="mc" aria-hidden="true"><b></b><b></b></span>Mastercard</span>
-<span class="payBadge"><span class="maestro" aria-hidden="true"><b></b><b></b></span>Maestro</span>
-<span class="payBadge">💳 Debit cards</span>
-<span class="payBadge">Apple Pay</span>
-<span class="payBadge"><span aria-hidden="true" style="font-weight:900"><span style="color:#4285f4">G</span></span>Google Pay</span>
+<a class="payBadge paypal" data-pay="PayPal" target="_blank" rel="noopener" aria-label="Pay with PayPal at Gumroad checkout"><span style="color:#009cde">Pay</span><span style="color:#003087">Pal</span></a>
+<a class="payBadge visa" data-pay="Visa" target="_blank" rel="noopener" aria-label="Pay with Visa at Gumroad checkout">VISA</a>
+<a class="payBadge" data-pay="Mastercard" target="_blank" rel="noopener" aria-label="Pay with Mastercard at Gumroad checkout"><span class="mc" aria-hidden="true"><b></b><b></b></span>Mastercard</a>
+<a class="payBadge" data-pay="Maestro" target="_blank" rel="noopener" aria-label="Pay with Maestro at Gumroad checkout"><span class="maestro" aria-hidden="true"><b></b><b></b></span>Maestro</a>
+<a class="payBadge" data-pay="Debit card" target="_blank" rel="noopener" aria-label="Pay with a debit card at Gumroad checkout">💳 Debit cards</a>
+<a class="payBadge" data-pay="Apple Pay" target="_blank" rel="noopener" aria-label="Pay with Apple Pay at Gumroad checkout">Apple Pay</a>
+<a class="payBadge" data-pay="Google Pay" target="_blank" rel="noopener" aria-label="Pay with Google Pay at Gumroad checkout"><span aria-hidden="true" style="font-weight:900"><span style="color:#4285f4">G</span></span>Google Pay</a>
 </div>
-<div class="payNote">Tap <strong>Buy Now</strong> below or <strong>Instant Download</strong> above — these payment options open at the secure Gumroad checkout (Apple Pay and Google Pay show on supported devices), and your file downloads instantly after payment.</div>
+<div class="payNote">Tap any <strong>payment button</strong> above, <strong>Buy Now</strong> below or <strong>Instant Download</strong> — checkout opens at secure Gumroad (Apple Pay and Google Pay show on supported devices), and your file downloads instantly after payment.</div>
 </div>
 <a class="btn" id="buy" target="_blank" rel="noopener" style="display:block;text-align:center;font-size:19px">Buy Now</a>
 <a class="btn green hidden" id="freeDl" href="free-coloring-page.svg" download style="display:block;text-align:center;font-size:17px">Download the Free Page</a>
@@ -523,7 +529,7 @@ function openModal(p){
  document.getElementById('mprice').textContent=p.price;
  document.getElementById('mtitle').textContent=p.title;
  document.getElementById('mdetails').textContent=p.details||p.alt;
- const buy=document.getElementById('buy');const instant=document.getElementById('instantPill');if(p.code){const gum='https://intizar7.gumroad.com/l/'+p.code;buy.href=gum;instant.href=gum;instant.setAttribute('aria-label','Instant download '+p.title+' on Gumroad for '+p.price);instant.onclick=()=>toast('Opening Gumroad checkout…');buy.onclick=null;buy.textContent='Buy Now — '+p.price;document.getElementById('payBox').classList.remove('hidden')}else{buy.removeAttribute('href');instant.removeAttribute('href');const soon=e=>{e.preventDefault();toast('Coming Soon — new product on the way')};instant.onclick=soon;buy.onclick=soon;buy.textContent='Buy Now — '+p.price;document.getElementById('payBox').classList.add('hidden')}
+ const buy=document.getElementById('buy');const instant=document.getElementById('instantPill');if(p.code){const gum='https://intizar7.gumroad.com/l/'+p.code;buy.href=gum;instant.href=gum;instant.setAttribute('aria-label','Instant download '+p.title+' on Gumroad for '+p.price);instant.onclick=()=>toast('Opening Gumroad checkout…');buy.onclick=null;buy.textContent='Buy Now — '+p.price;document.querySelectorAll('#payBox .payBadge').forEach(b=>{b.href=gum;b.setAttribute('aria-label','Pay with '+b.dataset.pay+' for '+p.title+' at Gumroad checkout');b.onclick=()=>toast('Opening Gumroad checkout…')});document.getElementById('payBox').classList.remove('hidden')}else{buy.removeAttribute('href');instant.removeAttribute('href');const soon=e=>{e.preventDefault();toast('Coming Soon — new product on the way')};instant.onclick=soon;buy.onclick=soon;buy.textContent='Buy Now — '+p.price;document.querySelectorAll('#payBox .payBadge').forEach(b=>{b.removeAttribute('href');b.onclick=soon});document.getElementById('payBox').classList.add('hidden')}
  document.getElementById('freeDl').classList.toggle('hidden',!p.free);
  const favBtn=document.getElementById('favBtn');const syncFav=()=>{const on=favs().includes(p.code);favBtn.classList.toggle('fav',on);favBtn.setAttribute('aria-pressed',on?'true':'false');const ch=document.querySelector('#car .heart');if(ch)ch.classList.toggle('fav',on)};syncFav();favBtn.onclick=e=>{toggleFav(p.code,e);syncFav()};
  document.getElementById('shareBtn').onclick=e=>share(p,e);
