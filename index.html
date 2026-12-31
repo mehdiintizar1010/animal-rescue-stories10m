@@ -830,11 +830,11 @@ paintFollow();
    ta.setSelectionRange(0,t.length);
    var ok=document.execCommand('copy');ta.remove();return ok}catch(err){return false}}
  function showCopied(win){
-  if(win)showStatus('Your message is copied \u2713 Instagram is open &mdash; '+
-   'paste your message there and press Send in Instagram.');
-  else showStatus('Your message is copied \u2713 '+
-   '<a href="'+DM+'" target="_blank" rel="noopener">Open Instagram</a> '+
-   'then paste your message there and press Send in Instagram.')}
+  // window.open with noopener returns null even when the tab opened, so
+  // always show the link as well as saying Instagram is open.
+  showStatus('Your message is copied \u2713 Instagram is open &mdash; '+
+   'paste your message there and press Send in Instagram. '+
+   'If it did not open, tap <a href="'+DM+'" target="_blank" rel="noopener">Open Instagram</a>.')}
  function showManual(full){
   showStatus('Copy this message, then paste it in Instagram:'+
    '<textarea id="msgCopyBox" class="msgCopyBox" readonly rows="6"></textarea>'+
