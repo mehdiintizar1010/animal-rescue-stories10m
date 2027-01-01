@@ -592,7 +592,7 @@ a.payBadge:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
 <div class="payNote">Tap any <strong>payment button</strong> above, <strong>Buy Now</strong> below or <strong>Instant Download</strong> — checkout opens at secure Gumroad (Apple Pay and Google Pay show on supported devices), and your file downloads instantly after payment.</div>
 </div>
 <a class="btn" id="buy" href="https://intizar7.gumroad.com/" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;font-size:19px">Buy Now</a>
-<a class="btn green hidden" id="freeDl" href="free-coloring-page.svg" download="free-baby-panda-coloring-page.png" style="display:block;text-align:center;font-size:17px">Download the Free Page</a>
+<a class="btn green hidden" id="freeDl" href="free-coloring-pages.pdf" download="mehdi-printables-shop-4-free-coloring-pages.pdf" style="display:block;text-align:center;font-size:17px">Download 4 Free Pages</a>
 <details><summary>Delivery</summary><p>Instant digital download. After payment on Gumroad, your file is delivered immediately for download and printing at home. No physical product is shipped.</p></details>
 <details><summary>Purchase and safety information</summary><p>Payment and instant file delivery are handled securely by Gumroad. This is a digital download; no physical item is shipped.</p></details><details><summary>Item details</summary><p id="mdetails"></p><p>Original design by Mehdi Printables Shop. For personal use. Print at home or at a local print shop.</p></details>
 </div></div>
@@ -1007,42 +1007,23 @@ if(t&&t!==full&&t.slice(-1)!=='\u2026'){full=t;fit()}
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)});
 })();
 </script><script>
-/* Download the Free Page: force a real file download (mobile/in-app browsers
-   often ignore the download attribute on an SVG and just open it).
-   Render the free SVG page to a print-ready A4 PNG and download that;
-   fall back to downloading the SVG itself, then to opening it. */
+/* Download 4 Free Pages: real inside pages of the product as a print-ready
+   A4 PDF (Mehdi Printables Shop). Force a real file download on mobile /
+   in-app browsers; fall back to opening the PDF. */
 (function(){
 var btn=document.getElementById('freeDl');if(!btn)return;
-function saveBlob(blob,name){
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');a.href=url;a.download=name;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(url)},4000);
-}
 btn.addEventListener('click',function(e){
   e.preventDefault();
-  if(typeof toast==='function')toast('Downloading your free page\u2026');
+  if(typeof toast==='function')toast('Downloading your 4 free pages\u2026');
   fetch(btn.getAttribute('href')).then(function(r){
     if(!r.ok)throw new Error('fetch '+r.status);
     return r.blob();
-  }).then(function(svgBlob){
-    var svgUrl=URL.createObjectURL(svgBlob);
-    var img=new Image();
-    img.onload=function(){
-      try{
-        var c=document.createElement('canvas');c.width=1240;c.height=1754;
-        var x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);
-        x.drawImage(img,0,0,c.width,c.height);
-        URL.revokeObjectURL(svgUrl);
-        if(c.toBlob){c.toBlob(function(png){
-          if(png)saveBlob(png,'free-baby-panda-coloring-page.png');
-          else saveBlob(svgBlob,'free-baby-panda-coloring-page.svg');
-        },'image/png');}
-        else saveBlob(svgBlob,'free-baby-panda-coloring-page.svg');
-      }catch(err){saveBlob(svgBlob,'free-baby-panda-coloring-page.svg');}
-    };
-    img.onerror=function(){URL.revokeObjectURL(svgUrl);saveBlob(svgBlob,'free-baby-panda-coloring-page.svg');};
-    img.src=svgUrl;
+  }).then(function(blob){
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;
+    a.download='mehdi-printables-shop-4-free-coloring-pages.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
   }).catch(function(){window.open(btn.getAttribute('href'),'_blank','noopener');});
 });
 })();
