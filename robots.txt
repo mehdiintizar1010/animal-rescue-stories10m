@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mehdiintizar1010.github.io/animal-rescue-stories10m/sitemap.xml
